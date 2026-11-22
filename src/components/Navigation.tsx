@@ -59,13 +59,13 @@ const Navigation = () => {
           brightness={62}
           opacity={0.72}
           blur={9}
-          displace={0}
-          backgroundOpacity={scrolled ? 0.9 : 0.82}
+          displace={0.4}
+          backgroundOpacity={scrolled ? 0.12 : 0.08}
           saturation={1.18}
-          distortionScale={-20}
+          distortionScale={-72}
           redOffset={0}
-          greenOffset={0}
-          blueOffset={0}
+          greenOffset={7}
+          blueOffset={14}
           className="pointer-events-auto mt-3 nav-surface"
         >
         <nav className="flex w-full items-center justify-between gap-3 px-3 py-1.5 sm:pl-4">
@@ -146,9 +146,9 @@ const Navigation = () => {
             brightness={58}
             opacity={0.72}
             blur={10}
-            backgroundOpacity={0.9}
+            backgroundOpacity={0.08}
             saturation={1.1}
-            distortionScale={-20}
+            distortionScale={-58}
             className="mobile-nav-surface"
           >
           <ul className="w-full p-2">

@@ -109,6 +109,8 @@
 .glass-surface--svg.nav-surface,
 .glass-surface--svg.mobile-nav-surface {
   background: hsl(var(--nav-glass));
+  backdrop-filter: var(--filter-id) blur(8px) saturate(var(--glass-saturation, 1));
+  -webkit-backdrop-filter: var(--filter-id) blur(8px) saturate(var(--glass-saturation, 1));
   border: 1px solid hsl(var(--nav-glass-edge));
   box-shadow:
     0 0 2px 1px hsl(38 45% 94% / 0.18) inset,
@@ -133,7 +135,7 @@
 /* Mobile menu sheet: deep espresso glass so the English labels stay readable */
 .glass-surface--svg.mobile-nav-surface,
 .glass-surface--fallback.mobile-nav-surface {
-  background: hsl(20 28% 13% / 0.92);
+  background: hsl(var(--nav-glass-sheet));
   backdrop-filter: blur(22px) saturate(1.7) brightness(1.1);
   -webkit-backdrop-filter: blur(22px) saturate(1.7) brightness(1.1);
 }
@@ -141,6 +143,6 @@
 @supports not (backdrop-filter: blur(10px)) {
   .glass-surface--fallback.nav-surface,
   .glass-surface--fallback.mobile-nav-surface {
-    background: hsl(20 28% 13% / 0.95);
+    background: hsl(var(--nav-glass-solid));
   }
 }

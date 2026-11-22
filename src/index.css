@@ -46,6 +46,8 @@
     --glass-tint-strong: 35 32% 75% / 0.96;
     --glass-edge: 24 27% 40% / 0.24;
     --nav-glass: 24 26% 18% / 0.55;
+    --nav-glass-sheet: 24 26% 18% / 0.7;
+    --nav-glass-solid: 24 26% 18% / 0.95;
     --nav-glass-edge: 39 60% 62% / 0.45;
 
     /* Gradients */
@@ -888,4 +890,3 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--accent)); o
   .hero-facts dt { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .product-photo, .mobile-menu-sheet { transition: none; } .product-item:hover .product-photo { transform: none; } }
-.nav-surface.glass-surface, .mobile-nav-surface.glass-surface { background: hsl(var(--foreground) / .78) !important; }

@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Restore and verify the navigation’s liquid-glass appearance on desktop and mobile.
+- [ ] Review Google and AI search visibility and keyword opportunities (waiting for the user to resume the paused review).
+
 - [x] Refresh typography, imagery, and section layouts using suitable active design skills.
 - [x] Preserve the loading sequence, glass navigation, and animated contact buttons.
 - [x] Verify desktop and mobile appearance, navigation, and scrolling.
