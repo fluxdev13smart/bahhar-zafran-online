@@ -36,7 +36,7 @@
   margin: 0 auto;
   padding: 1rem 0;
   border-bottom: 1px solid hsl(var(--primary) / 0.24);
-  font-family: 'El Messiri', serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 700;
 }
 
@@ -93,7 +93,7 @@
 .loader-eyelid--bottom { bottom: 0; }
 .loader-face--blink .loader-eyelid { height: 52%; }
 
-.loading-screen__content .loading-screen__heading { margin-top: 0.75rem; font-family: 'El Messiri', serif; font-size: clamp(1.65rem, 5vw, 2.35rem); font-weight: 700; }
+.loading-screen__content h1 { margin-top: 0.75rem; font-family: 'Playfair Display', serif; font-size: clamp(1.65rem, 5vw, 2.35rem); font-weight: 700; }
 .loading-screen__content > p { margin-top: 0.4rem; max-width: 28rem; color: hsl(38 28% 78%); font-size: 0.875rem; }
 .loading-progress { width: min(78vw, 22rem); height: 0.28rem; margin-top: 1.4rem; overflow: hidden; border-radius: 999px; background: hsl(var(--primary) / 0.15); }
 .loading-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--gradient-gold); transition: width 300ms var(--ease-spring); }
@@ -128,4 +128,3 @@
   .loader-pupil { transform: none !important; }
   .loading-screen, .loading-screen__stage { transition-duration: 180ms; }
 }
-html.seen .loading-screen { display: none; }
