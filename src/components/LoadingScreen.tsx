@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { FastForward } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import './LoadingScreen.css';
+import { images } from '@/content';
 
-const ASSETS = ['/exterior.webp', '/instore.webp', "/saffron.webp", "/spices.webp", "/oils.webp"];
+// Only what's on screen first; the rest loads lazily.
+const ASSETS = [images.exterior];
 
 type LoaderState = 'loading' | 'leaving' | 'hidden';
 
@@ -23,12 +25,21 @@ const LoadingScreen = ({ onFinished }: LoadingScreenProps) => {
   const dismiss = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    try { sessionStorage.setItem('baz-loaded', '1'); } catch { /* storage is optional */ }
     setProgress(100);
     setState('leaving');
     window.setTimeout(() => {
       setState('hidden');
       onFinished?.();
     }, 620);
+  }, [onFinished]);
+
+  // Returning within the same visit skips straight to the page.
+  useEffect(() => {
+    if (!document.documentElement.classList.contains('seen')) return;
+    finishedRef.current = true;
+    setState('hidden');
+    onFinished?.();
   }, [onFinished]);
 
   useEffect(() => {
@@ -46,44 +57,33 @@ const LoadingScreen = ({ onFinished }: LoadingScreenProps) => {
   }, [state]);
 
   useEffect(() => {
-    let loaded = 0;
-    let settled = 0;
-    let fontsDone = !document.fonts;
-    let windowDone = document.readyState === 'complete';
-    const total = ASSETS.length + 2;
+    if (document.documentElement.classList.contains('seen')) return;
+    let done = 0;
+    let cancelled = false;
+    const total = ASSETS.length + 1;
 
-    const update = () => {
-      const complete = loaded + Number(fontsDone) + Number(windowDone);
-      setProgress(Math.min(96, Math.round((complete / total) * 100)));
-      const criticalReady = loaded >= 2;
-      const mostReady = complete / total >= 0.75;
-      if ((criticalReady && mostReady) || settled === ASSETS.length) {
-        const wait = Math.max(0, 850 - (Date.now() - startedAt.current));
-        window.setTimeout(dismiss, wait);
-      }
+    const step = () => {
+      if (cancelled) return;
+      done += 1;
+      setProgress(Math.min(96, Math.round((done / total) * 100)));
+      if (done === total) window.setTimeout(dismiss, Math.max(0, 900 - (Date.now() - startedAt.current)));
     };
 
-    ASSETS.forEach((src) => {
+    ASSETS.forEach((asset) => {
       const image = new Image();
-      const settle = (success: boolean) => {
-        settled += 1;
-        if (success) loaded += 1;
-        update();
-      };
-      image.onload = () => settle(true);
-      image.onerror = () => settle(false);
-      image.src = src;
+      image.onload = step;
+      image.onerror = step;
+      image.sizes = '(min-width: 1024px) 640px, 100vw';
+      image.srcset = `${asset.small} 800w, ${asset.src} ${asset.width}w`;
+      image.src = asset.src;
     });
-
-    document.fonts?.ready.then(() => { fontsDone = true; update(); });
-    const onWindowLoad = () => { windowDone = true; update(); };
-    window.addEventListener('load', onWindowLoad, { once: true });
-    update();
+    if (document.fonts) document.fonts.ready.then(step);
+    else step();
 
     const skipTimer = window.setTimeout(() => setCanSkip(true), 2000);
-    const safetyTimer = window.setTimeout(dismiss, 6500);
+    const safetyTimer = window.setTimeout(dismiss, 3500);
     return () => {
-      window.removeEventListener('load', onWindowLoad);
+      cancelled = true;
       window.clearTimeout(skipTimer);
       window.clearTimeout(safetyTimer);
     };
@@ -127,7 +127,7 @@ const LoadingScreen = ({ onFinished }: LoadingScreenProps) => {
         <span className="font-noto-kufi" dir="rtl">بحر الزعفران</span>
       </header>
 
-      <main className="loading-screen__content">
+      <div className="loading-screen__content">
         <div className="loading-screen__stage" aria-hidden="true">
           <svg className="pencil-loader" viewBox="0 0 200 200">
             <defs>
@@ -171,7 +171,7 @@ const LoadingScreen = ({ onFinished }: LoadingScreenProps) => {
           <span className="loading-screen__chomp">READY</span>
         </div>
 
-        <h1>Preparing the spice market</h1>
+        <p className="loading-screen__heading">Preparing the spice market</p>
         <p>Bringing the saffron, herbs and mill into view.</p>
         <div className="loading-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
           <span style={{ width: `${progress}%` }} />
@@ -186,7 +186,7 @@ const LoadingScreen = ({ onFinished }: LoadingScreenProps) => {
             </Button>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 };

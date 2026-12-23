@@ -11,7 +11,7 @@ interface GradualBlurProps {
 
 const GradualBlur = ({
   strength = 1.5,
-  height = '5rem',
+  height = '3.5rem',
   divCount = 6,
   zIndex = 40,
   className = '',

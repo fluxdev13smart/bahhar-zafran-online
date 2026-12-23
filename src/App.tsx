@@ -1,40 +1,42 @@
-import "@fontsource/dm-sans/400.css";
-import "@fontsource/dm-sans/500.css";
-import "@fontsource/dm-sans/600.css";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { useCallback, useState } from "react";
 import LoadingScreen from "./components/LoadingScreen";
 import GradualBlur from "./components/GradualBlur";
-import { useState } from "react";
+import Navigation from "./components/Navigation";
+import ActionBar from "./components/ActionBar";
+import Hero from "./sections/Hero";
+import Shelves from "./sections/Shelves";
+import GrindList from "./sections/GrindList";
+import Mill from "./sections/Mill";
+import About from "./sections/About";
+import Visit from "./sections/Visit";
+import Faq from "./sections/Faq";
+import Footer from "./sections/Footer";
+import { copy, type Lang } from "./content";
 
-const queryClient = new QueryClient();
-
-const App = () => {
-  const [loadingFinished, setLoadingFinished] = useState(false);
+const App = ({ lang }: { lang: Lang }) => {
+  // Loader completion lives at the root so entrance animations can't run behind it.
+  const [ready, setReady] = useState(false);
+  const onFinished = useCallback(() => setReady(true), []);
+  const t = copy[lang];
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <LoadingScreen onFinished={() => setLoadingFinished(true)} />
-        <Toaster />
-        <Sonner />
-        {loadingFinished && (
-          <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<Index titleAnimationReady={loadingFinished} />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </BrowserRouter>
-        )}
-        <GradualBlur />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <>
+      <LoadingScreen onFinished={onFinished} />
+      <a href="#main-content" className="skip-link">{t.skip}</a>
+      <Navigation t={t} />
+      <main id="main-content">
+        <Hero lang={lang} ready={ready} />
+        <Shelves t={t} />
+        <GrindList lang={lang} />
+        <Mill t={t} />
+        <About t={t} />
+        <Visit t={t} />
+        <Faq t={t} />
+      </main>
+      <Footer t={t} />
+      <GradualBlur />
+      <ActionBar t={t} />
+    </>
   );
 };
 
