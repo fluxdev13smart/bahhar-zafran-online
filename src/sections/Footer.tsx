@@ -2,7 +2,6 @@ import { shop, type Copy } from "@/content";
 
 const Footer = ({ t }: { t: Copy }) => (
   <footer className="footer">
-    <div className="awning" aria-hidden="true" />
     <div className="wrap footer__inner">
       <div>
         <p className="footer__name">{t.hero.title}</p>

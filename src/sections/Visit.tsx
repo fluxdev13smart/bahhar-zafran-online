@@ -27,7 +27,7 @@ const Visit = ({ t }: { t: Copy }) => {
         <header className="section__head">
           <h2 id="location">{t.visit.title}</h2>
         </header>
-        <div className="visit">
+        <div className="visit glass" data-reveal>
           <div>
             <p className="visit__fact"><MapPin aria-hidden="true" /><span>{t.visit.address}</span></p>
             <p className="visit__fact"><Clock aria-hidden="true" /><span>{t.visit.hours}</span></p>
@@ -37,7 +37,6 @@ const Visit = ({ t }: { t: Copy }) => {
                 <li key={p.tel}>
                   <span>
                     <bdi dir="ltr">{p.display}</bdi>
-                    {p.delivery && <small>{t.visit.deliveryLine}</small>}
                   </span>
                   <span className="phones__actions">
                     <Button variant="ghost" size="icon" className="icon-btn" aria-label={`${t.visit.copy} ${p.display}`} onClick={() => copyNumber(p.display)}>

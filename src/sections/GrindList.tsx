@@ -17,7 +17,6 @@ const GrindList = ({ lang }: { lang: Lang }) => {
   const [grind, setGrind] = useState<Grind>("medium");
   const [lines, setLines] = useState<Line[]>([]);
   const [notes, setNotes] = useState("");
-  const [delivery, setDelivery] = useState(false);
   const [restored, setRestored] = useState(false);
 
   const item = pantry.find((p) => p.id === itemId)!;
@@ -51,7 +50,6 @@ const GrindList = ({ lang }: { lang: Lang }) => {
     t.greeting,
     ...lines.map((l) => `• ${[name(l.id), amount(l.size), t.grinds[l.grind]].join(lang === "ar" ? "، " : ", ")}`),
     notes.trim() && `${t.notes} ${notes.trim()}`,
-    delivery ? t.delivery : t.pickup,
   ].filter(Boolean).join("\n");
   const canSend = lines.length > 0 || notes.trim().length > 0;
   const href = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -63,7 +61,7 @@ const GrindList = ({ lang }: { lang: Lang }) => {
           <h2>{t.title}</h2>
           <p>{t.lead}</p>
         </header>
-        <div className="order">
+        <div className="order" data-reveal>
           <div>
             <div className="chips" role="group" aria-label={t.title}>
               {pantry.map((p) => (
@@ -122,14 +120,6 @@ const GrindList = ({ lang }: { lang: Lang }) => {
 
             <label className="slip__label" htmlFor="notes">{t.notes}</label>
             <textarea id="notes" rows={2} maxLength={300} value={notes} placeholder={t.notesHint} onChange={(e) => setNotes(e.target.value)} />
-
-            <fieldset>
-              <legend className="slip__label">{t.how}</legend>
-              <div className="segmented segmented--two">
-                <Button variant="ghost" className="chip chip--paper" aria-pressed={!delivery} onClick={() => setDelivery(false)}>{t.pickup}</Button>
-                <Button variant="ghost" className="chip chip--paper" aria-pressed={delivery} onClick={() => setDelivery(true)}>{t.delivery}</Button>
-              </div>
-            </fieldset>
 
             {canSend ? (
               <Button asChild className="btn-whatsapp">

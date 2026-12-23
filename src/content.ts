@@ -4,9 +4,9 @@ export const shop = {
   name: "Bahar Al Zafran",
   nameAr: "مطحنة و أعشاب بحر الزعفران",
   phones: [
-    { display: "+971 4 285 7715", tel: "+97142857715", whatsapp: null, delivery: true },
-    { display: "+971 55 474 7065", tel: "+971554747065", whatsapp: "971554747065", delivery: false },
-    { display: "+971 55 907 4779", tel: "+971559074779", whatsapp: "971559074779", delivery: false },
+    { display: "+971 4 285 7715", tel: "+97142857715", whatsapp: null },
+    { display: "+971 55 474 7065", tel: "+971554747065", whatsapp: "971554747065" },
+    { display: "+971 55 907 4779", tel: "+971559074779", whatsapp: "971559074779" },
   ],
   whatsapp: "971554747065",
   directions: "https://maps.app.goo.gl/2r8qcDyauneKaFi47",
@@ -45,7 +45,7 @@ const en = {
   meta: {
     title: "Bahar Al Zafran | Spice Grinding Shop & Herbs in Dubai",
     description:
-      "Grinding mill and supermarket in Dubai for saffron, spices, herbs and oils, ground fresh. Home delivery. Open daily 6 AM to 11:30 PM.",
+      "Grinding mill and supermarket in Dubai for saffron, spices, herbs and oils, ground fresh. Open daily 6 AM to 11:30 PM.",
   },
   skip: "Skip to content",
   otherLang: { label: "العربية", href: "/ar", aria: "Switch to Arabic" },
@@ -58,8 +58,7 @@ const en = {
     body: "A traditional grinding mill and supermarket for saffron, herbs, spices and pure oils.",
     order: "Build your order",
     directions: "Get directions",
-    delivery: "Home delivery",
-    alt: "The Bahar Al Zafaran Grinding Shop storefront, with its red and cream sign and striped awning",
+    alt: "The Bahar Al Zafaran Grinding Shop storefront, with its red and cream sign",
   },
   shelves: {
     title: "On our shelves",
@@ -85,10 +84,7 @@ const en = {
     empty: "Your list is empty. Choose a spice and add it.",
     remove: "Remove",
     notes: "Anything else?",
-    notesHint: "Another item, your own blend, your area",
-    how: "How will you get it?",
-    pickup: "Collect from the shop",
-    delivery: "Home delivery",
+    notesHint: "Another item or your own blend",
     send: "Send list on WhatsApp",
     confirm: "We'll reply with availability and price.",
     greeting: "Hello Bahar Al Zafran, I'd like to order:",
@@ -108,7 +104,7 @@ const en = {
       ["Bring your own spices", "We grind what you bring on traditional stone, to your texture, same day."],
       ["Your own blend", "Develop a signature mix with measurements we can repeat next time."],
       ["Advice at the counter", "Ask about pairing, quantities and how to store what you buy."],
-      ["Wholesale", "Regular supply and custom packaging for restaurants, hotels and kitchens."],
+      ["Wholesale", "Bulk quantities and custom packaging for restaurants, hotels and kitchens."],
     ],
   },
   about: {
@@ -124,7 +120,6 @@ const en = {
     address: "Bahar Alzafaran Grinding Shop, Dubai, United Arab Emirates",
     hours: "Open every day, 6:00 AM to 11:30 PM",
     phones: "Call or message us",
-    deliveryLine: "Home delivery line",
     copy: "Copy",
     copied: "Number copied",
     call: "Call",
@@ -134,10 +129,9 @@ const en = {
   faq: {
     title: "Good to know",
     items: [
-      ["Do you deliver?", "Yes. Call +971 4 285 7715 for home delivery."],
       ["Can you grind spices I bring with me?", "Yes. We grind them on traditional stone to the texture you want."],
       ["What are your opening hours?", "Every day from 6:00 AM to 11:30 PM."],
-      ["Do you supply restaurants?", "Yes. We supply restaurants, hotels and commercial kitchens in Dubai. Message us with what you need."],
+      ["Do you sell in bulk?", "Yes. We sell in bulk to restaurants, hotels and commercial kitchens. Message us with what you need."],
     ] as [string, string][],
   },
   footer: { line: "Traditional supermarket and grinding mill in Dubai.", rights: "All rights reserved." },
@@ -149,7 +143,7 @@ export type Copy = typeof en;
 const ar: Copy = {
   meta: {
     title: "بحر الزعفران | مطحنة بهارات وأعشاب في دبي",
-    description: "مطحنة وسوبرماركت تقليدي في دبي للزعفران والبهارات والأعشاب والزيوت، تُطحن طازجة. توصيل للمنازل. يومياً من 6 صباحاً حتى 11:30 مساءً.",
+    description: "مطحنة وسوبرماركت تقليدي في دبي للزعفران والبهارات والأعشاب والزيوت، تُطحن طازجة. يومياً من 6 صباحاً حتى 11:30 مساءً.",
   },
   skip: "انتقل إلى المحتوى",
   otherLang: { label: "English", href: "/", aria: "التبديل إلى الإنجليزية" },
@@ -162,7 +156,6 @@ const ar: Copy = {
     body: "مطحنة تقليدية وسوبرماركت للزعفران والأعشاب والبهارات والزيوت النقية.",
     order: "جهّز طلبك",
     directions: "الاتجاهات",
-    delivery: "توصيل للمنازل",
     alt: "واجهة مطحنة بحر الزعفران بلافتتها الحمراء ومظلتها المخططة",
   },
   shelves: {
@@ -189,10 +182,7 @@ const ar: Copy = {
     empty: "قائمتك فارغة. اختر صنفاً وأضفه.",
     remove: "حذف",
     notes: "شيء آخر؟",
-    notesHint: "صنف آخر، خلطتك الخاصة، منطقتك",
-    how: "كيف تستلم طلبك؟",
-    pickup: "من المحل",
-    delivery: "توصيل للمنزل",
+    notesHint: "صنف آخر أو خلطتك الخاصة",
     send: "أرسل القائمة على واتساب",
     confirm: "سنرد عليك بالتوفر والسعر.",
     greeting: "السلام عليكم بحر الزعفران، أود طلب:",
@@ -212,7 +202,7 @@ const ar: Copy = {
       ["أحضر بهاراتك", "نطحن ما تحضره على الحجر التقليدي بالنعومة التي تريدها في نفس اليوم."],
       ["خلطتك الخاصة", "نطور معك خلطة بمقادير نكررها لك في كل مرة."],
       ["نصيحة في المحل", "اسأل عن التنسيق بين البهارات والكميات وطريقة الحفظ."],
-      ["البيع بالجملة", "توريد منتظم وتغليف خاص للمطاعم والفنادق والمطابخ."],
+      ["البيع بالجملة", "كميات بالجملة وتغليف خاص للمطاعم والفنادق والمطابخ."],
     ],
   },
   about: {
@@ -228,7 +218,6 @@ const ar: Copy = {
     address: "مطحنة و أعشاب بحر الزعفران، دبي، الإمارات العربية المتحدة",
     hours: "يومياً من 6:00 صباحاً حتى 11:30 مساءً",
     phones: "اتصل أو راسلنا",
-    deliveryLine: "خط التوصيل للمنازل",
     copy: "نسخ",
     copied: "تم نسخ الرقم",
     call: "اتصل",
@@ -238,10 +227,9 @@ const ar: Copy = {
   faq: {
     title: "أسئلة شائعة",
     items: [
-      ["هل لديكم توصيل؟", "نعم. اتصل على ‎+971 4 285 7715 للتوصيل إلى المنزل."],
       ["هل تطحنون بهارات أحضرها معي؟", "نعم، نطحنها على الحجر التقليدي بالنعومة التي تريدها."],
       ["ما ساعات العمل؟", "يومياً من 6:00 صباحاً حتى 11:30 مساءً."],
-      ["هل تزودون المطاعم؟", "نعم، نزود المطاعم والفنادق والمطابخ في دبي. راسلنا بما تحتاجه."],
+      ["هل تبيعون بالجملة؟", "نعم، نبيع بالجملة للمطاعم والفنادق والمطابخ. راسلنا بما تحتاجه."],
     ],
   },
   footer: { line: "سوبرماركت ومطحنة تقليدية في دبي.", rights: "جميع الحقوق محفوظة." },
