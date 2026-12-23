@@ -6,7 +6,7 @@ const Faq = ({ t }: { t: Copy }) => (
       <h2>{t.faq.title}</h2>
       <div>
         {t.faq.items.map(([q, a]) => (
-          <details key={q}>
+          <details key={q} className="glass">
             <summary>{q}</summary>
             <p>{a}</p>
           </details>

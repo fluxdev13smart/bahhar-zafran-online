@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import useReveal from "./components/useReveal";
 import LoadingScreen from "./components/LoadingScreen";
 import GradualBlur from "./components/GradualBlur";
 import Navigation from "./components/Navigation";
@@ -18,10 +19,12 @@ const App = ({ lang }: { lang: Lang }) => {
   const [ready, setReady] = useState(false);
   const onFinished = useCallback(() => setReady(true), []);
   const t = copy[lang];
+  useReveal();
 
   return (
     <>
       <LoadingScreen onFinished={onFinished} />
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <a href="#main-content" className="skip-link">{t.skip}</a>
       <Navigation t={t} />
       <main id="main-content">

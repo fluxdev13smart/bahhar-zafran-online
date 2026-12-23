@@ -19,14 +19,16 @@ const Shelves = ({ t }: { t: Copy }) => (
       </header>
       <div className="shelf-grid">
         {photos.map(([photo, key]) => (
-          <article key={key} className={`shelf shelf--${key}`}>
-            <Picture name={photo} alt="" sizes="(min-width: 768px) 560px, 100vw" />
-            <h3>{t.shelves.items[key][0]}</h3>
-            <p>{t.shelves.items[key][1]}</p>
+          <article key={key} className={`shelf shelf--photo shelf--${key}`} data-reveal>
+            <Picture name={photo} alt="" sizes="(min-width: 768px) 660px, 100vw" />
+            <div className="shelf__label glass">
+              <h3>{t.shelves.items[key][0]}</h3>
+              <p>{t.shelves.items[key][1]}</p>
+            </div>
           </article>
         ))}
         {plain.map(([key, Icon]) => (
-          <article key={key} className={`shelf shelf--plain shelf--${key}`}>
+          <article key={key} className={`shelf shelf--plain shelf--${key} glass`} data-reveal>
             <Icon aria-hidden="true" />
             <div>
               <h3>{t.shelves.items[key][0]}</h3>

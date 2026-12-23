@@ -9,7 +9,7 @@ const Mill = ({ t }: { t: Copy }) => (
       </header>
       <ol className="steps">
         {t.mill.steps.map(([title, body]) => (
-          <li key={title}>
+          <li key={title} className="glass" data-reveal>
             <h3>{title}</h3>
             <p>{body}</p>
           </li>
@@ -17,7 +17,7 @@ const Mill = ({ t }: { t: Copy }) => (
       </ol>
       <dl className="services">
         {t.mill.services.map(([title, body]) => (
-          <div key={title}>
+          <div key={title} className="glass" data-reveal>
             <dt>{title}</dt>
             <dd>{body}</dd>
           </div>

@@ -73,7 +73,7 @@ const LoadingScreen = ({ onFinished }: LoadingScreenProps) => {
       const image = new Image();
       image.onload = step;
       image.onerror = step;
-      image.sizes = '(min-width: 1024px) 640px, 100vw';
+      image.sizes = '100vw';
       image.srcset = `${asset.small} 800w, ${asset.src} ${asset.width}w`;
       image.src = asset.src;
     });
