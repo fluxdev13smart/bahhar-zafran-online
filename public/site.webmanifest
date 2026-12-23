@@ -1,0 +1,12 @@
+{
+  "name": "Bahar Al Zafran",
+  "short_name": "Bahar Al Zafran",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbf7f0",
+  "theme_color": "#6e0f18",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

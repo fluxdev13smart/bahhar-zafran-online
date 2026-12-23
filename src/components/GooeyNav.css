@@ -10,6 +10,7 @@
 .gooey-nav-container nav {
   position: relative;
   display: flex;
+  z-index: 3;
   transform: translate3d(0, 0, 0.01px);
 }
 
