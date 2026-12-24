@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-type Thread = { x: number; y: number; a: number; s: number; k: number; dx: number; dy: number; vx: number; vy: number; turn: number; phase: number };
+type Thread = { x: number; y: number; a: number; s: number; k: number; dx: number; dy: number; turn: number; phase: number };
 
 const reds = ["#7d0b06", "#a31108", "#c41b0b", "#df2f0e", "#f04d12"];
 
@@ -42,32 +42,37 @@ const SaffronSea = () => {
     if (!g) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const sprites = Array.from({ length: 8 }, (_, i) => sprite(i));
-    const finger = { x: -999, y: -999, vx: 0, vy: 0 };
+    const finger = { x: 0, y: 0, down: false };
     let threads: Thread[] = [];
     // Most threads are painted once into this bed; only the top layer moves, which keeps phones smooth.
     const bed = document.createElement("canvas");
-    let w = 0, h = 0, frame = 0, visible = false;
+    let w = 0, h = 0, ratio = 1, frame = 0, last = 0, visible = false;
 
     const draw = (time: number) => {
       const t = time / 1000;
+      // The same speed on 60Hz and 144Hz screens, and no leap after a pause.
+      const ease = 1 - Math.exp(-Math.min(50, time - last) / 110);
+      last = time;
+      const reach = 150 * ratio;
       g.clearRect(0, 0, w, h);
       g.drawImage(bed, 0, 0);
       for (const p of threads) {
         const swell = Math.sin(p.x * 0.008 + p.y * 0.017 - t * 1.1);
-        const rx = p.x + p.dx - finger.x;
-        const ry = p.y + p.dy - finger.y;
-        const d = Math.hypot(rx, ry);
-        if (d < 190 && d > 0.1) {
-          const push = (1 - d / 190) ** 2;
-          p.vx += (rx / d) * push * 9 + finger.vx * push * 0.25;
-          p.vy += (ry / d) * push * 9 + finger.vy * push * 0.25;
-          p.turn += (finger.vx + finger.vy) * push * 0.006;
+        // Each thread glides to one resting spot measured from its home, so it can't bounce or jitter.
+        let toX = 0, toY = 0, toTurn = 0;
+        if (finger.down) {
+          const rx = p.x - finger.x, ry = p.y - finger.y;
+          const d = Math.hypot(rx, ry) || 1;
+          if (d < reach) {
+            const push = (reach - d) * 0.8;
+            toX = (rx / d) * push;
+            toY = (ry / d) * push;
+            toTurn = (1 - d / reach) * (rx > 0 ? 0.6 : -0.6);
+          }
         }
-        p.vx = (p.vx - p.dx * 0.012) * 0.9;
-        p.vy = (p.vy - p.dy * 0.012) * 0.9;
-        p.dx += p.vx;
-        p.dy += p.vy;
-        p.turn *= 0.97;
+        p.dx += (toX - p.dx) * ease;
+        p.dy += (toY - p.dy) * ease;
+        p.turn += (toTurn - p.turn) * ease;
         const x = p.x + p.dx + Math.cos(t * 0.6 + p.phase) * 5;
         const y = p.y + p.dy + swell * 11;
         const angle = p.a + swell * 0.28 + p.turn;
@@ -76,8 +81,6 @@ const SaffronSea = () => {
         g.drawImage(sprites[p.k], -60, -22);
       }
       g.setTransform(1, 0, 0, 1, 0, 0);
-      finger.vx *= 0.8;
-      finger.vy *= 0.8;
     };
 
     const loop = (time: number) => {
@@ -91,7 +94,7 @@ const SaffronSea = () => {
     };
 
     const build = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       w = canvas.width = Math.round(canvas.clientWidth * ratio);
       h = canvas.height = Math.round(canvas.clientHeight * ratio);
       const count = Math.min(2000, Math.round((w * h) / (ratio * ratio * 380)));
@@ -102,7 +105,7 @@ const SaffronSea = () => {
         x: rand() * (w + 60) - 30, y: rand() * (h + 40) - 20,
         a: (rand() - 0.5) * 2.4 + (rand() > 0.5 ? Math.PI : 0),
         s: (0.34 + rand() * 0.3) * ratio, k: Math.floor(rand() * 8),
-        dx: 0, dy: 0, vx: 0, vy: 0, turn: 0, phase: rand() * 6.3,
+        dx: 0, dy: 0, turn: 0, phase: rand() * 6.3,
       });
       bed.width = w;
       bed.height = h;
@@ -120,16 +123,13 @@ const SaffronSea = () => {
 
     const move = (e: PointerEvent) => {
       const box = canvas.getBoundingClientRect();
-      const x = ((e.clientX - box.left) / box.width) * w;
-      const y = ((e.clientY - box.top) / box.height) * h;
-      if (finger.x > -999) {
-        finger.vx = Math.max(-30, Math.min(30, x - finger.x));
-        finger.vy = Math.max(-30, Math.min(30, y - finger.y));
-      }
-      finger.x = x;
-      finger.y = y;
+      finger.x = ((e.clientX - box.left) / box.width) * w;
+      finger.y = ((e.clientY - box.top) / box.height) * h;
+      finger.down = true;
     };
-    const lift = () => { finger.x = finger.y = -999; };
+    // Also on scroll: the page slides under a resting mouse without any pointer event.
+    const lift = () => { finger.down = false; };
+    window.addEventListener("scroll", lift, { passive: true });
 
     const resized = new ResizeObserver(build);
     resized.observe(canvas);
@@ -142,6 +142,7 @@ const SaffronSea = () => {
     canvas.addEventListener("pointerup", lift);
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", lift);
       resized.disconnect();
       seen.disconnect();
       canvas.removeEventListener("pointermove", move);

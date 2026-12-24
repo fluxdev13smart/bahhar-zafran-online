@@ -1,5 +1,4 @@
 import Picture from "@/components/Picture";
-import Awning from "@/components/Awning";
 import type { Copy } from "@/content";
 
 const Mill = ({ t }: { t: Copy }) => (
@@ -18,7 +17,6 @@ const Mill = ({ t }: { t: Copy }) => (
         </li>
       ))}
     </ol>
-    <Awning />
     <dl className="services">
       <div className="wrap">
         {t.mill.services.map(([title, body]) => (
