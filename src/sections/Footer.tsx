@@ -1,7 +1,10 @@
+import Awning from "@/components/Awning";
 import { shop, type Copy } from "@/content";
 
 const Footer = ({ t }: { t: Copy }) => (
   <footer className="footer">
+    <Awning />
+    <p className="footer__giant" lang="ar" dir="rtl" data-reveal>بحر الزعفران</p>
     <div className="wrap footer__inner">
       <div>
         <p className="footer__name">{t.hero.title}</p>

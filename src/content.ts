@@ -25,22 +25,6 @@ export const images = {
   oils: { src: "/oils.webp", small: "/oils-800.webp", width: 1400, height: 788 },
 };
 
-export type Item = { id: string; en: string; ar: string; sizes: number[] };
-const usual = [100, 250, 500, 1000];
-export const pantry: Item[] = [
-  { id: "saffron", en: "Saffron", ar: "زعفران", sizes: [1, 5, 10, 25] },
-  { id: "cardamom", en: "Cardamom", ar: "هيل", sizes: usual },
-  { id: "cumin", en: "Cumin", ar: "كمون", sizes: usual },
-  { id: "coriander", en: "Coriander", ar: "كزبرة", sizes: usual },
-  { id: "pepper", en: "Black pepper", ar: "فلفل أسود", sizes: usual },
-  { id: "turmeric", en: "Turmeric", ar: "كركم", sizes: usual },
-  { id: "cinnamon", en: "Cinnamon", ar: "قرفة", sizes: usual },
-  { id: "loomi", en: "Dried lime", ar: "لومي", sizes: usual },
-  { id: "chilli", en: "Red chilli", ar: "فلفل أحمر", sizes: usual },
-];
-export const grinds = ["whole", "coarse", "medium", "fine"] as const;
-export type Grind = (typeof grinds)[number];
-
 const en = {
   meta: {
     title: "Bahar Al Zafran | Spice Grinding Shop & Herbs in Dubai",
@@ -49,17 +33,17 @@ const en = {
   },
   skip: "Skip to content",
   otherLang: { label: "العربية", href: "/ar", aria: "Switch to Arabic" },
-  nav: { home: "Home", products: "Shelves", order: "Order", about: "Our story", contact: "Visit", call: "Call", menu: "Menu", directions: "Directions" },
+  nav: { home: "Home", products: "Shelves", mill: "The mill", about: "Our story", contact: "Visit", call: "Call", menu: "Menu", directions: "Directions" },
   status: { open: "Open now, until 11:30 PM", closing: "Closing soon, at 11:30 PM", closed: "Closed now, opens at 6:00 AM", always: "Open daily, 6 AM to 11:30 PM" },
   hero: {
     title: "Bahar Al Zafran",
     other: "بحر الزعفران",
     line: "Spices ground fresh in Dubai, while you wait.",
     body: "A traditional grinding mill and supermarket for saffron, herbs, spices and pure oils.",
-    order: "Build your order",
     directions: "Get directions",
     alt: "The Bahar Al Zafaran Grinding Shop storefront, with its red and cream sign",
   },
+  sea: { title: "Our name means sea of saffron", hint: "Run your finger through it." },
   shelves: {
     title: "On our shelves",
     lead: "Come in for one spice or the whole week's kitchen.",
@@ -71,25 +55,6 @@ const en = {
       herbs: ["Herbs and plants", "Dried herbs for cooking and infusions. Ask us at the counter."],
       feed: ["Bird and animal feed", "Seed and feed for birds and animals."],
     },
-  },
-  order: {
-    title: "Write your grinding list",
-    lead: "Pick what you need and how fine you want it. We'll open WhatsApp with your list written out.",
-    add: "Add to your list",
-    size: "Amount",
-    grind: "Grind",
-    grinds: { whole: "Whole", coarse: "Coarse", medium: "Medium", fine: "Fine" },
-    grindHelp: { whole: "Left as it is, to toast or grind at home.", coarse: "Cracked. Good for stews and rice.", medium: "The everyday grind for cooking.", fine: "Soft powder for blends, baking and coffee." },
-    list: "Your list",
-    empty: "Your list is empty. Choose a spice and add it.",
-    remove: "Remove",
-    notes: "Anything else?",
-    notesHint: "Another item or your own blend",
-    send: "Send list on WhatsApp",
-    confirm: "We'll reply with availability and price.",
-    greeting: "Hello Bahar Al Zafran, I'd like to order:",
-    g: "g",
-    kg: "kg",
   },
   mill: {
     title: "From whole spice to your jar",
@@ -147,17 +112,17 @@ const ar: Copy = {
   },
   skip: "انتقل إلى المحتوى",
   otherLang: { label: "English", href: "/", aria: "التبديل إلى الإنجليزية" },
-  nav: { home: "الرئيسية", products: "الرفوف", order: "اطلب", about: "قصتنا", contact: "زورونا", call: "اتصل", menu: "القائمة", directions: "الاتجاهات" },
+  nav: { home: "الرئيسية", products: "الرفوف", mill: "المطحنة", about: "قصتنا", contact: "زورونا", call: "اتصل", menu: "القائمة", directions: "الاتجاهات" },
   status: { open: "مفتوح الآن حتى 11:30 مساءً", closing: "نغلق قريباً، 11:30 مساءً", closed: "مغلق الآن، نفتح 6:00 صباحاً", always: "يومياً من 6 صباحاً حتى 11:30 مساءً" },
   hero: {
     title: "بحر الزعفران",
     other: "Bahar Al Zafran",
     line: "بهارات تُطحن طازجة في دبي وأنت تنتظر.",
     body: "مطحنة تقليدية وسوبرماركت للزعفران والأعشاب والبهارات والزيوت النقية.",
-    order: "جهّز طلبك",
     directions: "الاتجاهات",
     alt: "واجهة مطحنة بحر الزعفران بلافتتها الحمراء ومظلتها المخططة",
   },
+  sea: { title: "اسمنا بحر الزعفران", hint: "مرّر إصبعك بين الخيوط." },
   shelves: {
     title: "على رفوفنا",
     lead: "تعال لصنف واحد أو لمؤونة المطبخ كلها.",
@@ -169,25 +134,6 @@ const ar: Copy = {
       herbs: ["النباتات والأعشاب", "أعشاب مجففة للطبخ والمنقوعات. اسألنا في المحل."],
       feed: ["أغذية الطيور والحيوانات", "حبوب وأعلاف للطيور والحيوانات."],
     },
-  },
-  order: {
-    title: "اكتب قائمة الطحن",
-    lead: "اختر ما تحتاجه ودرجة النعومة، وسنفتح واتساب وقائمتك مكتوبة.",
-    add: "أضف إلى القائمة",
-    size: "الكمية",
-    grind: "الطحن",
-    grinds: { whole: "حب كامل", coarse: "خشن", medium: "وسط", fine: "ناعم" },
-    grindHelp: { whole: "كما هو، للتحميص أو الطحن في البيت.", coarse: "مجروش، مناسب للمرق والأرز.", medium: "الطحنة اليومية للطبخ.", fine: "مسحوق ناعم للخلطات والخبز والقهوة." },
-    list: "قائمتك",
-    empty: "قائمتك فارغة. اختر صنفاً وأضفه.",
-    remove: "حذف",
-    notes: "شيء آخر؟",
-    notesHint: "صنف آخر أو خلطتك الخاصة",
-    send: "أرسل القائمة على واتساب",
-    confirm: "سنرد عليك بالتوفر والسعر.",
-    greeting: "السلام عليكم بحر الزعفران، أود طلب:",
-    g: "غ",
-    kg: "كغ",
   },
   mill: {
     title: "من الحبة إلى مرطبانك",
