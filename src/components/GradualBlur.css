@@ -1,0 +1,35 @@
+.gradual-blur {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms var(--ease-spring);
+  isolation: isolate;
+}
+
+.gradual-blur--page {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100vw;
+  padding-bottom: max(1px, env(safe-area-inset-bottom));
+}
+
+.gradual-blur--visible {
+  opacity: 1;
+}
+
+.gradual-blur__inner,
+.gradual-blur__inner > div {
+  position: absolute;
+  inset: 0;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .gradual-blur__inner {
+    background: linear-gradient(to bottom, transparent, hsl(var(--background) / 0.88));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradual-blur { transition: none; }
+}

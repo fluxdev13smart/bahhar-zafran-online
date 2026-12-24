@@ -3,6 +3,7 @@ import useReveal from "./components/useReveal";
 import LoadingScreen from "./components/LoadingScreen";
 import Navigation from "./components/Navigation";
 import ActionBar from "./components/ActionBar";
+import GradualBlur from "./components/GradualBlur";
 import Hero from "./sections/Hero";
 import Sea from "./sections/Sea";
 import Shelves from "./sections/Shelves";
@@ -35,6 +36,7 @@ const App = ({ lang }: { lang: Lang }) => {
         <Faq t={t} />
       </main>
       <Footer t={t} />
+      <GradualBlur height="7.5rem" strength={2} />
       <ActionBar t={t} />
     </>
   );
