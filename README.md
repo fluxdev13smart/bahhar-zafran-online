@@ -15,7 +15,7 @@ npm run build    # production build in dist/, with both languages prerendered
 | What | Where |
 | --- | --- |
 | All text (English and Arabic), phone numbers, hours, links | `src/content.ts` |
-| Spices and sizes offered in the order builder | `pantry` in `src/content.ts` |
+| The saffron sea (moves when you touch it) | `src/components/SaffronSea.tsx` |
 | Colours and layout | `src/index.css` |
 | Page sections | `src/sections/` |
 

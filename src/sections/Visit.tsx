@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Clock, Copy as CopyIcon, MapPin, Phone, Check } from "lucide-react";
+import { Copy as CopyIcon, Phone, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import DirectionsButton from "@/components/DirectionsButton";
@@ -22,39 +22,34 @@ const Visit = ({ t }: { t: Copy }) => {
   };
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="visit">
       <div className="wrap">
-        <header className="section__head">
-          <h2 id="location">{t.visit.title}</h2>
-        </header>
-        <div className="visit glass" data-reveal>
-          <div>
-            <p className="visit__fact"><MapPin aria-hidden="true" /><span>{t.visit.address}</span></p>
-            <p className="visit__fact"><Clock aria-hidden="true" /><span>{t.visit.hours}</span></p>
-            <h3>{t.visit.phones}</h3>
-            <ul className="phones">
-              {shop.phones.map((p) => (
-                <li key={p.tel}>
-                  <span>
-                    <bdi dir="ltr">{p.display}</bdi>
-                  </span>
-                  <span className="phones__actions">
-                    <Button variant="ghost" size="icon" className="icon-btn" aria-label={`${t.visit.copy} ${p.display}`} onClick={() => copyNumber(p.display)}>
-                      {copied === p.display ? <Check /> : <CopyIcon />}
-                    </Button>
-                    {p.whatsapp && <WhatsAppButton number={p.whatsapp} label={`WhatsApp ${p.display}`} />}
-                    <Button asChild className="rounded-full">
-                      <a href={`tel:${p.tel}`} aria-label={`${t.visit.call} ${p.display}`}><Phone />{t.visit.call}</a>
-                    </Button>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="sr-only" role="status">{copied && t.visit.copied}</p>
-            <DirectionsButton label={t.visit.directions} />
-          </div>
-          <iframe title={t.visit.map} src={shop.mapEmbed} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
+        <h2 id="location" data-reveal>{t.visit.title}</h2>
+        <p className="visit__where" data-reveal>{t.visit.address}. {t.visit.hours}.</p>
+      </div>
+      <iframe title={t.visit.map} src={shop.mapEmbed} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
+      <div className="wrap visit__contact">
+        <div>
+          <h3>{t.visit.phones}</h3>
+          <DirectionsButton label={t.visit.directions} />
         </div>
+        <ul className="phones">
+          {shop.phones.map((p) => (
+            <li key={p.tel} data-reveal>
+              <a className="phones__number" href={`tel:${p.tel}`} aria-label={`${t.visit.call} ${p.display}`}><bdi dir="ltr">{p.display}</bdi></a>
+              <span className="phones__actions">
+                <Button variant="ghost" size="icon" className="icon-btn" aria-label={`${t.visit.copy} ${p.display}`} onClick={() => copyNumber(p.display)}>
+                  {copied === p.display ? <Check /> : <CopyIcon />}
+                </Button>
+                {p.whatsapp && <WhatsAppButton number={p.whatsapp} label={`WhatsApp ${p.display}`} />}
+                <Button asChild variant="ghost" size="icon" className="icon-btn">
+                  <a href={`tel:${p.tel}`} aria-label={`${t.visit.call} ${p.display}`}><Phone /></a>
+                </Button>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="sr-only" role="status">{copied && t.visit.copied}</p>
       </div>
     </section>
   );

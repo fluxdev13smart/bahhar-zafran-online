@@ -1,12 +1,11 @@
 import { useCallback, useState } from "react";
 import useReveal from "./components/useReveal";
 import LoadingScreen from "./components/LoadingScreen";
-import GradualBlur from "./components/GradualBlur";
 import Navigation from "./components/Navigation";
 import ActionBar from "./components/ActionBar";
 import Hero from "./sections/Hero";
+import Sea from "./sections/Sea";
 import Shelves from "./sections/Shelves";
-import GrindList from "./sections/GrindList";
 import Mill from "./sections/Mill";
 import About from "./sections/About";
 import Visit from "./sections/Visit";
@@ -24,20 +23,18 @@ const App = ({ lang }: { lang: Lang }) => {
   return (
     <>
       <LoadingScreen onFinished={onFinished} />
-      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <a href="#main-content" className="skip-link">{t.skip}</a>
       <Navigation t={t} />
       <main id="main-content">
         <Hero lang={lang} ready={ready} />
+        <Sea t={t} />
         <Shelves t={t} />
-        <GrindList lang={lang} />
         <Mill t={t} />
         <About t={t} />
         <Visit t={t} />
         <Faq t={t} />
       </main>
       <Footer t={t} />
-      <GradualBlur />
       <ActionBar t={t} />
     </>
   );
