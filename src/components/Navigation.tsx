@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
+import NavLinks from "@/components/NavLinks";
 import { Button } from "@/components/ui/button";
 import { shop, type Copy } from "@/content";
 
@@ -9,11 +10,26 @@ const Navigation = ({ t }: { t: Copy }) => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("home");
 
+  // While a click is scrolling the page, ignore the sections it passes, so the pill doesn't hop.
+  const holdUntil = useRef(0);
+  const pick = (id: string) => {
+    holdUntil.current = Date.now() + 2000;
+    setActive(id);
+  };
+  const links = useMemo(() => ids.slice(1).map((id) => ({ id, label: t.nav[id === "services" ? "mill" : id] })), [t]);
+
+  useEffect(() => {
+    const release = () => { holdUntil.current = 0; };
+    const events = ["scrollend", "wheel", "touchstart", "keydown"];
+    events.forEach((name) => window.addEventListener(name, release, { passive: true }));
+    return () => events.forEach((name) => window.removeEventListener(name, release));
+  }, []);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
-          if (!e.isIntersecting) return;
+          if (!e.isIntersecting || Date.now() < holdUntil.current) return;
           // Sections without their own menu item light up their neighbour.
           const id = e.target.id === "sea" ? "home" : e.target.id === "faq" ? "contact" : e.target.id;
           setActive(id);
@@ -45,13 +61,7 @@ const Navigation = ({ t }: { t: Copy }) => {
       <div>
         <div className="nav-bar">
           <a href="#home" className="nav-brand">{t.hero.title}</a>
-          <ul className="nav-links">
-            {ids.slice(1).map((id) => (
-              <li key={id}>
-                <a href={`#${id}`} aria-current={active === id ? "true" : undefined}>{t.nav[id === "services" ? "mill" : id]}</a>
-              </li>
-            ))}
-          </ul>
+          <NavLinks items={links} active={active} onPick={pick} />
           <div className="nav-end">
             <a className="nav-lang" href={t.otherLang.href} aria-label={t.otherLang.aria}>{t.otherLang.label}</a>
             <Button asChild className="btn btn--nav hidden sm:inline-flex">

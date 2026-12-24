@@ -51,10 +51,13 @@
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; background: var(--bg); }
 .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 4rem; padding-inline: var(--edge); }
 .nav-brand { font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
-.nav-links { display: none; gap: 2.25rem; }
+.nav-links { display: none; position: relative; gap: .5rem; }
 @media (min-width: 1024px) { .nav-links { display: flex; } }
-.nav-links a { font-weight: 400; font-size: .95rem; transition: color .2s; }
-.nav-links a:hover, .nav-links a[aria-current] { color: var(--gold); }
+.nav-links a { position: relative; z-index: 1; display: block; padding: .5rem 1.1rem; border-radius: 99px; font-weight: 500; font-size: .95rem; transition: color .25s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-links a[aria-current] { color: var(--bg); transition-delay: .18s; }
+.nav-pill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 99px; background: var(--gold); transition: transform .4s var(--ease), width .4s var(--ease), opacity .25s; }
+.spark { position: absolute; z-index: 2; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; }
 .nav-end { display: flex; align-items: center; gap: .75rem; }
 .nav-lang { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; font-size: .95rem; }
 .nav-toggle { border-radius: 99px; }
