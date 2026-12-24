@@ -33,7 +33,7 @@
   }
 
   * { @apply border-border; }
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  html { color-scheme: dark; scrollbar-color: #7a2a1c var(--bg); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body { background: var(--bg); color: var(--ink); font-family: "Alexandria Variable", sans-serif; font-weight: 300; font-size: 1.0625rem; line-height: 1.6; overflow-x: clip; }
   h1, h2 { font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
   h2 { font-size: var(--big); }
@@ -211,6 +211,15 @@
 .shelves li img { width: calc(100% - 2 * var(--inset)); margin-inline: var(--inset); border-radius: var(--round); }
 @media (min-width: 900px) {
   .shelves__stage { top: calc(4rem + var(--inset)); height: calc(100vh - 4rem - 2 * var(--inset)); margin-inline-start: var(--inset); border-radius: var(--round); isolation: isolate; }
+}
+
+/* On computers the bar floats, rounded like everything else */
+@media (min-width: 1024px) {
+  .site-header { inset: var(--inset) var(--inset) auto; border-radius: 99px; background: var(--raise); }
+  .nav-bar { padding-inline: 2rem .5rem; }
+  .hero { padding-top: calc(4rem + 2 * var(--inset)); }
+  .shelves__stage { top: calc(4rem + 2 * var(--inset)); height: calc(100vh - 4rem - 3 * var(--inset)); }
+  section[id], h2[id] { scroll-margin-top: calc(4rem + var(--inset)); }
 }
 
 /* Entrances, applied only once the browser is ready for them */
